@@ -1,0 +1,23 @@
+# Every pull request whatever its base, and pushes to the two branches that
+# deploy. No `branches:` filter on pull_request, so a stacked pull request still
+# gets a run (learned the hard way in another repo: "no checks" reads like
+# "nothing failed" when it means "nothing ran").
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

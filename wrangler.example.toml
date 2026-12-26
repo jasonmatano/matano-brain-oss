@@ -1,0 +1,54 @@
+# The settings of your own install. Copy this file to wrangler.toml and replace
+# every value in capitals, then run `npm run check`. Nothing here is secret; secrets are set with
+# `npx wrangler secret put NAME` and never written in a file.
+name = "brain"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+[observability]
+enabled = true
+
+# npx wrangler d1 create brain      prints the id
+[[d1_databases]]
+binding = "DB"
+database_name = "brain"
+database_id = "REPLACE_ME"
+migrations_dir = "migrations"
+
+# Optional: photos, video and PDFs on cards. Needs R2 turned on in your account.
+# npx wrangler r2 bucket create brain-uploads
+# [[r2_buckets]]
+# binding = "FILES"
+# bucket_name = "brain-uploads"
+
+[vars]
+# The address people open, with https:// and no slash at the end.
+BRAIN_ORIGIN = "https://BRAIN.EXAMPLE.COM"
+
+# The first workspace. It is made when this owner first signs in, and these
+# three do nothing after that. The id is lowercase letters, digits and hyphens.
+FIRST_WORKSPACE = "WORKSPACE-ID"
+FIRST_WORKSPACE_NAME = "WORKSPACE NAME"
+FIRST_OWNER = "YOU@EXAMPLE.COM"
+
+# Sign-in: set up one of these three.
+# 1. An emailed link, through Resend. Secret: RESEND_API_KEY. To try it before
+#    you have a domain, use "Brain <onboarding@resend.dev>": Resend delivers
+#    that only to the address of your own Resend account.
+MAIL_FROM = "Brain <BRAIN@EXAMPLE.COM>"
+# 2. Google. Secret: GOOGLE_CLIENT_SECRET.
+# GOOGLE_CLIENT_ID = ""
+# 3. Cloudflare Access in front of the site. Turns the other two off.
+# ACCESS_TEAM_DOMAIN = "YOUR-TEAM.cloudflareaccess.com"
+# ACCESS_AUD = ""
+# ACCESS_TENANT = "WORKSPACE-ID"
+
+# Optional. Without a setting its feature stays off.
+# A "Source code" link on the board. The license asks for one when others use a version you changed.
+# SOURCE_URL = "https://YOUR-GIT-HOST/YOUR/REPO"
+# Stopping all changes for a while: people can only read and export. Secret: READ_ONLY, see docs/install.md.
+# Ask the Brain, and a written summary on the Work log. Secret: ANTHROPIC_API_KEY.
+# Merging a release when its ask is approved. Secret: GITHUB_MERGE_TOKEN.
+# MERGE_REPOS = "OWNER/REPO"
+# Reading Syncro tickets, customers and invoices in Ask the Brain. Secret: SYNCRO_API_TOKEN, a read only one.
+# SYNCRO_ORIGIN = "https://YOURS.syncromsp.com"

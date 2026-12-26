@@ -1,0 +1,26 @@
+# The watcher as a systemd user service: it starts when the machine starts, with nobody signed in.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp scripts/brain-watch.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now brain-watch
+#   loginctl enable-linger      (once per machine; without it the service waits for you to sign in)
+#
+# It expects this repository at ~/brain, on main, and the settings in ~/brain-watch.json with "url" and
+# "token_file". For other places, or a node outside the PATH below, change them with: systemctl --user edit brain-watch
+# Its output: journalctl --user -u brain-watch
+[Unit]
+Description=Brain watcher
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/bin/sh %h/brain/scripts/brain-watch.sh %h/brain-watch.json
+Restart=always
+RestartSec=10
+# 2 is a setting it cannot run with; trying again would not help.
+RestartPreventExitStatus=2
+# Sessions the watcher starts can live in a tmux server started from here. Stopping the watcher must not close them;
+# brain-watch.sh stops its own watcher when it is told to stop.
+KillMode=process
+
+[Install]
+WantedBy=default.target
